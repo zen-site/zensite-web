@@ -1,0 +1,29 @@
+---
+import site from '../data/site.json';
+const { heading = "Let's get you online", source = 'website' } = Astro.props;
+// TODO: point FORM_ACTION at the admin panel's leads endpoint once it exists.
+// Until then the form falls back to opening an email.
+const FORM_ACTION = `mailto:${site.email}`;
+---
+<section id="contact" class="section section--dark">
+  <div class="wrap split" style="align-items: flex-start">
+    <div class="stack">
+      <h2>{heading}</h2>
+      <p style="color:#c9cec9">Free, no-pressure chat about what you need.</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:${site.phoneIntl}`}>{site.phone}</a></p>
+    </div>
+    <form class="form" method="post" action={FORM_ACTION} enctype="text/plain">
+      <input type="hidden" name="source" value={source} />
+      <div class="form-row">
+        <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+        <label>Business<input type="text" name="business" autocomplete="organization" /></label>
+      </div>
+      <div class="form-row">
+        <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+      </div>
+      <label>What do you need?<textarea name="message" rows="3"></textarea></label>
+      <button type="submit" class="btn btn--light">Send</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from './ContactForm.astro';
+import providers from '../data/switch.json';
+const { provider } = Astro.props;
+const name = provider ? provider.name : 'your current provider';
+const headline = provider ? provider.headline : 'Leaving Yell, BT or another provider? We\'ll move your website for you.';
+const intro = provider ? provider.intro : 'Your content moved, your domain in your name, your email set up. No lock-in.';
+---
+<Base title={`Switch from ${provider ? provider.name : 'your web provider'} | Zensite`} description={intro} current="switch">
+  <section class="section">
+    <div class="wrap stack">
+      <h1>{headline}</h1>
+      <p class="lead">{intro}</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn--primary">Start my free switch check</a>
+        <a href="#faq" class="btn btn--ghost">Common questions</a>
+      </div>
+      <div class="chips" aria-label="Moving from">
+        {providers.map((p) => <a class="chip" href={`/switch/${p.slug}/`} aria-current={provider && provider.slug === p.slug ? 'page' : undefined}>{p.name}</a>)}
+        <a class="chip" href="/switch/">Another provider</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap stack" style="gap:24px">
+      <h2>How the switch works</h2>
+      <div class="grid">
+        <div class="stack"><strong style="color:var(--accent)">01</strong><h3>Free check</h3><p class="muted">We look at your site, your domain and when it expires.</p></div>
+        <div class="stack"><strong style="color:var(--accent)">02</strong><h3>We rebuild</h3><p class="muted">Your content on a fast new site.</p></div>
+        <div class="stack"><strong style="color:var(--accent)">03</strong><h3>Domain and email</h3><p class="muted">Transferred into your name, email kept working.</p></div>
+        <div class="stack"><strong style="color:var(--accent)">04</strong><h3>Go live</h3><p class="muted">We switch over when everything is ready.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="wrap stack faq">
+      <h2>Common questions</h2>
+      <details><summary>Will I lose my Google reviews?</summary><p>No. Reviews belong to your Google Business Profile, not your website, so they stay whichever website provider you use.</p></details>
+      <details><summary>Can I keep my domain name?</summary><p>Usually, yes. We check who it's registered to and when it expires, then transfer it into your name. Transfer before it expires: an expired domain can't be moved to a new registrar.</p></details>
+      <details><summary>Will my email stop working?</summary><p>We plan the move so your email keeps working, and back it up first.</p></details>
+      <details><summary>I'm still in a contract with {name}. When should I switch?</summary><p>Check your notice period first. We can build your new site in the background and switch over when your contract ends.</p></details>
+    </div>
+  </section>
+
+  <ContactForm heading="Start your free switch check" source={`switch:${provider ? provider.slug : 'other'}`} />
+</Base>
