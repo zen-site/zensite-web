@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { regions, townsInRegion } from '../../lib/places.js';
+---
+<Base title="Areas we cover | Zensite" description="Zensite works with businesses across the UK, with bases in Chichester and Saltburn." current="areas">
+  <section class="section">
+    <div class="wrap stack">
+      <h1>Areas we cover</h1>
+      <p class="lead">We work with businesses anywhere in the UK, remotely. These are the areas we know best and visit in person.</p>
+    </div>
+  </section>
+  {regions.map((r) => (
+    <section class="section section--white">
+      <div class="wrap stack">
+        <h2><a href={`/web-design/${r.slug}/`}>{r.name}</a></h2>
+        <p class="muted">{r.intro}</p>
+        <div class="chips">
+          {townsInRegion(r.slug).map((t) => <a class="chip" href={`/web-design/${t.slug}/`}>{t.name}</a>)}
+        </div>
+      </div>
+    </section>
+  ))}
+  <ContactForm source="areas" />
+</Base>

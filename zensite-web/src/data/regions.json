@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "west-sussex",
+    "name": "West Sussex",
+    "base": "Chichester",
+    "intro": "Zensite is based in Chichester and works with businesses across West Sussex and over the border into Hampshire."
+  },
+  {
+    "slug": "teesside",
+    "name": "Teesside",
+    "base": "Saltburn",
+    "intro": "Zensite is based in Saltburn-by-the-Sea and works with businesses across Teesside and up the North Yorkshire coast."
+  }
+]

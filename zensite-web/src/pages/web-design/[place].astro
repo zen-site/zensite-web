@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import services from '../../data/services.json';
+import site from '../../data/site.json';
+import { publishedTowns, regions, regionBySlug, townsInRegion, nearbyPublished } from '../../lib/places.js';
+
+export function getStaticPaths() {
+  const regionPaths = regions.map((r) => ({ params: { place: r.slug }, props: { kind: 'region', region: r } }));
+  const townPaths = publishedTowns.map((t) => ({ params: { place: t.slug }, props: { kind: 'town', town: t } }));
+  return [...regionPaths, ...townPaths];
+}
+
+const { kind, town, region: regionProp } = Astro.props;
+const region = kind === 'town' ? regionBySlug(town.region) : regionProp;
+const placeName = kind === 'town' ? town.name : region.name;
+const nearby = kind === 'town' ? nearbyPublished(town) : townsInRegion(region.slug);
+const title = `Web design in ${placeName} | Zensite`;
+const description = kind === 'town'
+  ? `Websites, SEO and IT support for ${placeName} businesses. Websites from £199, or a free website with 3 years of hosting for £150.`
+  : `Web design for businesses across ${placeName}. Based in ${region.base}.`;
+---
+<Base title={title} description={description} current="areas">
+  <section class="section">
+    <div class="wrap stack">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/web-design/">Web design</a> /
+        {kind === 'town' ? (<><a href={`/web-design/${region.slug}/`}>{region.name}</a> / {town.name}</>) : region.name}
+      </nav>
+      <h1>Websites for {placeName} businesses</h1>
+      <p class="lead">{kind === 'town' ? town.intro : region.intro}</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn--primary">Get a quote</a>
+        <a href={site.freeUrl} class="btn btn--ghost">Free website offer</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap stack" style="gap:20px">
+      <h2>What we do for {placeName} businesses</h2>
+      <div class="grid">
+        {services.map((s) => <a class="card" href={`/${s.slug}/`}><h3>{s.name} →</h3><p class="muted">{s.summary}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid">
+      <div class="card">
+        <div class="eyebrow">Remote or in person</div>
+        <h3>Based in {region.base}</h3>
+        <p class="muted">{kind === 'town' && town.visits ? town.visits : 'Most work is done remotely, and we visit in person when we are nearby.'}</p>
+      </div>
+      <a class="card" href={site.freeUrl} style="border:2px solid var(--ink)">
+        <div class="eyebrow">Free website offer</div>
+        <h3>New {placeName} business? Get a free website</h3>
+        <p class="muted">£150 for 3 years of hosting, with your own domain included. free.zensite.co.uk →</p>
+      </a>
+    </div>
+  </section>
+
+  {kind === 'town' && town.faqs.length > 0 && (
+    <section class="section section--white">
+      <div class="wrap stack faq">
+        <h2>Questions from {placeName} businesses</h2>
+        {town.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </section>
+  )}
+
+  {nearby.length > 0 && (
+    <section class="section">
+      <div class="wrap stack">
+        <h2>{kind === 'town' ? 'Also covering' : `Towns in ${region.name}`}</h2>
+        <div class="chips">
+          {nearby.filter((t) => kind !== 'town' || t.slug !== town.slug).map((t) => <a class="chip" href={`/web-design/${t.slug}/`}>{t.name}</a>)}
+          {kind === 'town' && <a class="chip" href={`/web-design/${region.slug}/`}><strong>← All of {region.name}</strong></a>}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <ContactForm heading={`Let's talk about your ${placeName} business`} source={`location:${kind === 'town' ? town.slug : region.slug}`} />
+</Base>
